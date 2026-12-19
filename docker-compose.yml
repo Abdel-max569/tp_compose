@@ -1,32 +1,18 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: .dockerfile
-    container_name: mon-laravel
-    ports:
-      - "8000:8000"
-    environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_DATABASE: laravel
-      DB_USERNAME: laravel
-      DB_PASSWORD: secret
+    image: gestion_hotel
     depends_on:
       - db
+    ports:
+      - 8000:8000
+    env_file:
+      - .env
 
   db:
-    image: postgres:17-alpine
-    container_name: postgres-db
+    image: postgres
+    restart: on-failure:5
     environment:
-      POSTGRES_DB: laravel
-      POSTGRES_USER: laravel
-      POSTGRES_PASSWORD: secret
-    ports:
-      - "5433:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-volumes:
-  pgdata:
+      POSTGRES_USER: abdel
+      POSTGRES_DB: gestion_hotel
+      POSTGRES_PASSWORD: abdel
+      
