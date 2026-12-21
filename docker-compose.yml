@@ -1,6 +1,7 @@
 services:
   app:
     image: gestion_hotel
+    container_name: gestion_hotel
     depends_on:
       - db
     ports:
@@ -9,10 +10,15 @@ services:
       - .env
 
   db:
-    image: postgres
+    image: postgres:17
+    container_name: postgres
     restart: on-failure:5
     environment:
       POSTGRES_USER: abdel
       POSTGRES_DB: gestion_hotel
       POSTGRES_PASSWORD: abdel
-      
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
